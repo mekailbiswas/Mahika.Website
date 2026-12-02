@@ -108,8 +108,9 @@
 .order-item__codes { margin: 0.15rem 0 0; display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; }
 .order-item__qty { flex: none; color: var(--c-text-soft); }
 
-/* one video per row, each as wide as the card: the packing video in its own row, the return video in the next */
+/* two equal columns on a wide screen (packing on the left, return on the right), one under the other on a phone */
 .proof-videos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+@media (min-width: 800px) { .proof-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .proof-video__title { margin: 0 0 0.4rem; }
 .proof-video__warn { color: #7a5200; margin: 0 0 0.4rem; }
 .proof-video video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid var(--c-line); background: #000; }
