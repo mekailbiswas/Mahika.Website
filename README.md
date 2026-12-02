@@ -35,3 +35,16 @@ All copy and business details are in `src/content/siteContent.js`. A field set t
 - Colours in `src/styles/tokens.css` are provisional, sampled from the logos, until the owner approves them.
 - No analytics or tracking is included.
 - The Google Fonts stylesheet (Cormorant Garamond, Jost) is loaded from `fonts.googleapis.com`; fonts are not yet owner-approved.
+
+## Customer order pages: `/view-order` and `/share/<code>`
+Two pages for COMMERZA customers, so links given out show **this website's address**, never the app's.
+- `/view-order` — the customer types the full AWB and the last 6 characters of the order id (a link may carry `?awb=...`); sees the order progress, items and proof videos, and can send feedback.
+- `/share/<code>` — a "Share order details" link made in the app; opens the order straight away. It never offers feedback (it points to `/view-order`).
+
+**Setup:** edit `config/order-portal.json` — `apiBaseUrl` (the COMMERZA API address, https, no trailing slash) and `companyCode` (the default company's code). While either is empty the pages say "not available". Then `npm run build` and upload `dist/`.
+
+**On the API server:** `https://www.mahika.world` must be in `Cors:AllowedOrigins` (already in `appsettings.Production.json`), and `COMMERZA_PublicSite__BaseUrl=https://www.mahika.world` makes the app's share / copy links use this website.
+
+**IIS:** `public/web.config` is copied into `dist/`. It needs the free *URL Rewrite* module: every `/share/<code>` is served by the one share page, `/view-order` opens without a redirect, both pages are `no-store` + `noindex` with `Referrer-Policy: no-referrer`, and unknown addresses give `404.html` with a real 404.
+
+**Not hidden:** the browser calls the API address directly, so it shows in the browser's network tab (not in the address bar or any link). To hide it too, add an IIS reverse proxy (ARR) later and set `apiBaseUrl` to this site's own address.
