@@ -1,5 +1,5 @@
 {
   "_help": "Settings for /view-order and /share. apiBaseUrl = the address of the COMMERZA API (no trailing slash, https). companyCode = the code of the default company (the same code that is in the app's old /check-order/<code> link). Change, run `npm run build`, upload dist/. While either is empty the pages say the service is not available.",
-  "apiBaseUrl": "",
-  "companyCode": ""
+  "apiBaseUrl": "https://commerza-api.mahika.world",
+  "companyCode": "MHK"
 }
