@@ -24,7 +24,7 @@ export default function Shell({ title, intro, children }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header">
+      <header className="site-header portal-header">
         <div className="site-header__inner">
           <a href="/" className="site-header__logo" aria-label="MAHIKA – home">
             <Image asset={assets.logoHorizontal} eager alt="MAHIKA" />

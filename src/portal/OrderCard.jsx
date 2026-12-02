@@ -107,7 +107,7 @@ export default function OrderCard({ order }) {
           <section>
             <h2 className="order-card__h">Proof videos</h2>
             <div className="proof-videos">
-              {order.videos.map((v) => <Video key={v.token} v={v} />)}
+              {[...order.videos].sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'Packing' ? -1 : 1)).map((v) => <Video key={v.token} v={v} />)}
             </div>
           </section>
         )}
