@@ -55,6 +55,29 @@ function Video({ v }) {
   )
 }
 
+const MARKET_MARK = {
+  AMAZON: { letter: 'a', className: 'market-mark--amazon' },
+  FLIPKART: { letter: 'F', className: 'market-mark--flipkart' },
+  MEESHO: { letter: 'M', className: 'market-mark--meesho' },
+}
+
+/** "Shop more with us": the marketplace mark and the store address set in COMMERZA on the order's seller account. Nothing without an https address. */
+function MoreShopping({ order }) {
+  const url = (order.landingUrl || '').trim()
+  if (!/^https:\/\//i.test(url)) return null
+  const mark = MARKET_MARK[(order.marketplaceCode || '').toUpperCase()]
+  return (
+    <section className="more-shopping" data-testid="more-shopping">
+      <span className={`market-mark ${mark ? mark.className : ''}`} aria-hidden="true">{mark ? mark.letter : (order.marketplaceName || '?').slice(0, 1)}</span>
+      <div className="more-shopping__text">
+        <p className="more-shopping__title">Want to shop more?</p>
+        <p className="small">Visit our store on {order.marketplaceName}.</p>
+      </div>
+      <a className="portal-btn" href={url} target="_blank" rel="noopener noreferrer">Visit our {order.marketplaceName} store</a>
+    </section>
+  )
+}
+
 export default function OrderCard({ order }) {
   const tone = STATUS_TONE[order.status] ?? 'grey'
   return (
@@ -111,6 +134,8 @@ export default function OrderCard({ order }) {
             </div>
           </section>
         )}
+
+        <MoreShopping order={order} />
       </div>
     </article>
   )

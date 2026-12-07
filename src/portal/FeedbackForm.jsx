@@ -10,8 +10,10 @@ const PICTURE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 /**
  * "Give feedback": a message, a phone number and / or an e-mail address (at least one), and up to 3 pictures. It is shown only after a lookup with the
  * AWB and the order id ending, which are sent again so the server proves the sender holds the label. Problems are shown as you type.
+ * With `contact` it is the "Contact us" form: no order proof is sent (for a customer who cannot open the order) and an optional box takes the AWB or order id they tried.
  */
-export default function FeedbackForm({ awb, orderIdLast6, onClose }) {
+export default function FeedbackForm({ awb = '', orderIdLast6 = '', contact = false, onClose }) {
+  const [typed, setTyped] = useState('')
   const [message, setMessage] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
@@ -53,7 +55,9 @@ export default function FeedbackForm({ awb, orderIdLast6, onClose }) {
     if (invalid) return
     setBusy(true)
     try {
-      setReference(await orderApi.sendFeedback({ awb, orderIdLast6, message: message.trim(), phone, email, files }))
+      setReference(contact
+        ? await orderApi.sendContact({ message: message.trim(), phone, email, reference: typed, files })
+        : await orderApi.sendFeedback({ awb, orderIdLast6, message: message.trim(), phone, email, files }))
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Your message could not be sent. Please try again.')
     } finally {
@@ -72,13 +76,13 @@ export default function FeedbackForm({ awb, orderIdLast6, onClose }) {
   }
 
   return (
-    <form onSubmit={submit} className="portal-card feedback" noValidate>
+    <form onSubmit={submit} className="portal-card feedback" noValidate data-testid={contact ? 'contact-form' : 'feedback-form'}>
       <div className="feedback__head">
         <div>
-          <h2 className="order-card__h">Give feedback</h2>
-          <p className="small">Tell us about your order or ask us a question. We will answer you.</p>
+          <h2 className="order-card__h">{contact ? 'Contact us' : 'Give feedback'}</h2>
+          <p className="small">{contact ? 'Cannot find your order, or have a question? Write to us and we will answer you.' : 'Tell us about your order or ask us a question. We will answer you.'}</p>
         </div>
-        <button type="button" className="portal-btn portal-btn--ghost" onClick={onClose} aria-label="Close feedback form">✕</button>
+        <button type="button" className="portal-btn portal-btn--ghost" onClick={onClose} aria-label={contact ? 'Close contact form' : 'Close feedback form'}>✕</button>
       </div>
 
       <div className="field">
@@ -89,6 +93,13 @@ export default function FeedbackForm({ awb, orderIdLast6, onClose }) {
           <span>{message.length}/{MAX_MESSAGE}</span>
         </div>
       </div>
+
+      {contact && (
+        <div className="field">
+          <label htmlFor="fb-ref">Tracking number (AWB) or order id <span className="small">(optional, if you have it)</span></label>
+          <input id="fb-ref" value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={100} autoComplete="off" placeholder="Whatever you tried" />
+        </div>
+      )}
 
       <fieldset className="field">
         <legend>How can we reach you? <span className="small">Phone or e-mail, at least one.</span></legend>

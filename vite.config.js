@@ -6,6 +6,9 @@ import { ROUTES, validateDestination, redirectPage, unavailablePage, notFoundPag
 
 // Emits /meesho, /flipkart, /amazon (and 404.html) from config/marketplaces.json.
 function marketplaceRedirects() {
+  const portal = JSON.parse(readFileSync('config/order-portal.json', 'utf8'))
+  if (process.env.MAHIKA_LOCAL_API) portal.apiBaseUrl = process.env.MAHIKA_LOCAL_API // local testing only; the committed config is not touched
+  const runtimeFor = (route) => ({ apiBaseUrl: portal.apiBaseUrl ?? '', companyCode: portal.companyCode ?? '', route })
   const load = () => JSON.parse(readFileSync('config/marketplaces.json', 'utf8')).marketplaces ?? {}
   return {
     name: 'mahika-marketplace-redirects',
@@ -15,7 +18,7 @@ function marketplaceRedirects() {
         const entry = cfg[name]
         const url = entry?.enabled ? validateDestination(entry.url) : null
         if (entry?.enabled && !url) this.warn(`/${name}: destination is not an allowed HTTPS marketplace URL; serving "coming soon" page`)
-        this.emitFile({ type: 'asset', fileName: `${name}/index.html`, source: url ? redirectPage(url) : unavailablePage(name[0].toUpperCase() + name.slice(1)) })
+        this.emitFile({ type: 'asset', fileName: `${name}/index.html`, source: url ? redirectPage(url, runtimeFor(name)) : unavailablePage(name[0].toUpperCase() + name.slice(1), runtimeFor(name)) })
       }
       this.emitFile({ type: 'asset', fileName: '404.html', source: notFoundPage() })
     },
@@ -26,7 +29,7 @@ function marketplaceRedirects() {
         const entry = load()[name]
         const url = entry?.enabled ? validateDestination(entry.url) : null
         res.setHeader('Content-Type', 'text/html')
-        res.end(url ? redirectPage(url) : unavailablePage(name))
+        res.end(url ? redirectPage(url, runtimeFor(name)) : unavailablePage(name, runtimeFor(name)))
       })
     },
   }
@@ -48,7 +51,9 @@ function orderPortalRoutes() {
   }
 }
 
+
 const portalConfig = JSON.parse(readFileSync('config/order-portal.json', 'utf8'))
+if (process.env.MAHIKA_LOCAL_API) portalConfig.apiBaseUrl = process.env.MAHIKA_LOCAL_API
 
 export default defineConfig({
   plugins: [react(), marketplaceRedirects(), orderPortalRoutes()],

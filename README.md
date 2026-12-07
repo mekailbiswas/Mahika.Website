@@ -18,7 +18,11 @@ All copy and business details are in `src/content/siteContent.js`. A field set t
 ## Marketplace redirects (no server)
 `/meesho`, `/flipkart` and `/amazon` are small static pages generated at build time from `config/marketplaces.json`.
 
-**To change a destination:** edit `config/marketplaces.json` (set `"enabled": true` and the `"url"`), run `npm run build`, upload `dist/`. A change takes effect as soon as the new files are uploaded; a rebuild *is* required.
+**The address comes from COMMERZA.** Each page first asks the API (`GET /api/v1/public/order-check/marketplace-links/<companyCode>`, address and company code from `config/order-portal.json`) for the *Landing URL* set on the seller account (Marketplace Accounts in COMMERZA), waits at most 3 seconds, and only accepts an `https://` address on an allowlisted marketplace host. A change in COMMERZA is live at once, no rebuild. If a marketplace has several active accounts with a URL, the one made first is used.
+
+**`config/marketplaces.json` is the fallback**, used when the API cannot be reached, has nothing for that marketplace, or answers an address that is not allowed (and for visitors without JavaScript). To change the fallback: edit it (set `"enabled": true` and the `"url"`), run `npm run build`, upload `dist/`.
+
+**Local testing:** `MAHIKA_LOCAL_API=http://localhost:5080 npm run dev` points the pages at a local API without touching `config/order-portal.json`.
 
 - Only `https://` URLs on an allowlisted marketplace host are accepted (`scripts/redirects.mjs`). Anything else produces a "Coming soon" page and a build warning.
 - A disabled or empty destination shows a branded "Coming soon" page.
@@ -38,7 +42,8 @@ All copy and business details are in `src/content/siteContent.js`. A field set t
 
 ## Customer order pages: `/view-order` and `/share/<code>`
 Two pages for COMMERZA customers, so links given out show **this website's address**, never the app's.
-- `/view-order` — the customer types the full AWB and the last 6 characters of the order id (a link may carry `?awb=...`); sees the order progress, items and proof videos, and can send feedback.
+- `/view-order` — the customer types the full AWB and the last 6 characters of the order id (a link may carry `?awb=...`); sees the order progress, items and proof videos, and can send feedback. Under the empty result there is a **Contact us** link for a customer who cannot open the order: the same form, no order proof needed (phone or e-mail is required so the company can answer).
+- The order card also shows a "Want to shop more?" block with the marketplace and the store address set in COMMERZA (nothing when none is set).
 - `/share/<code>` — a "Share order details" link made in the app; opens the order straight away. It never offers feedback (it points to `/view-order`).
 
 **Setup:** edit `config/order-portal.json` — `apiBaseUrl` (the COMMERZA API address, https, no trailing slash) and `companyCode` (the default company's code). While either is empty the pages say "not available". Then `npm run build` and upload `dist/`.

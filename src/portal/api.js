@@ -58,6 +58,21 @@ export const orderApi = {
     return data.reference
   },
 
+  /** "Contact us": the same as feedback, with no order proof (for a customer who cannot open the order). `reference` = the AWB or order id they tried (optional). */
+  async sendContact({ message, phone, email, reference, files }) {
+    const form = new FormData()
+    form.append('message', message)
+    if (phone.trim()) form.append('phone', phone.trim())
+    if (email.trim()) form.append('email', email.trim())
+    if (reference.trim()) form.append('reference', reference.trim())
+    for (const f of files) form.append('files', f)
+    const data = await call(`/${encodeURIComponent(companyCode)}/contact`, { method: 'POST', body: form }, {
+      timeout: 120_000,
+      tooMany: 'You have sent several messages already. Please wait a while and try again.',
+    })
+    return data.reference
+  },
+
   /** What a <video> tag plays (the key is in the address; it is signed and expires). */
   videoUrl: (token) => `${BASE}/video/${encodeURIComponent(token)}`,
 }

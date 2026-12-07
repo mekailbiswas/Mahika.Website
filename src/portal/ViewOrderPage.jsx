@@ -18,6 +18,8 @@ export default function ViewOrderPage() {
   // what the successful lookup was made with: "Give feedback" sends the same proof again, whatever is typed in the boxes afterwards
   const [proof, setProof] = useState(null)
   const [feedbackOpen, setFeedbackOpen] = useState(false)
+  // "Contact us": for a visitor who cannot open the order, so no proof is needed
+  const [contactOpen, setContactOpen] = useState(false)
 
   async function submit(e) {
     e.preventDefault()
@@ -25,6 +27,7 @@ export default function ViewOrderPage() {
     setResult(null)
     setProof(null)
     setFeedbackOpen(false)
+    setContactOpen(false)
     if (!awb.trim()) return setError('Enter the tracking number (AWB) from the shipping label.')
     if (last6.trim().length < 6) return setError('Enter the last 6 characters of your order id.')
     setBusy(true)
@@ -79,10 +82,13 @@ export default function ViewOrderPage() {
                   )
                 )}
               </div>
+            ) : contactOpen ? (
+              <FeedbackForm contact onClose={() => setContactOpen(false)} />
             ) : (
               <div className="portal-empty">
                 <p className="portal-empty__title">Your order details will appear here</p>
                 <p className="small">Enter the tracking number (AWB) and the last 6 characters of your order id to see when it was packed and shipped, and to watch the proof videos.</p>
+                <p className="small portal-empty__contact">Cannot open your order? <button type="button" className="link-button" onClick={() => setContactOpen(true)}>Contact us</button></p>
               </div>
             )}
           </div>
