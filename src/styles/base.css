@@ -43,11 +43,11 @@ a:hover { color: var(--c-green-dark); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px;
-  border: 2px solid var(--c-green); background: var(--c-green); color: var(--c-cream);
+  border: 2px solid var(--c-green); background: var(--g-button); color: var(--c-cream);
   font-weight: 600; text-decoration: none; text-align: center; overflow-wrap: anywhere;
 }
 .btn:hover { background: var(--c-green-dark); color: var(--c-cream); }
-.btn--gold { border-color: var(--c-gold); background: var(--c-gold); color: var(--c-green); }
-.btn--gold:hover { background: var(--c-cream); border-color: var(--c-cream); color: var(--c-green); }
+.btn--gold { border: 0; background: var(--g-gold); color: var(--c-green); }
+.btn--gold:hover { background: var(--c-cream); color: var(--c-green); }
 .btn--outline { background: transparent; color: var(--c-green); }
 .btn--outline:hover { background: var(--c-green); color: var(--c-cream); }

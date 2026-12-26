@@ -119,7 +119,7 @@ export function Contact() {
         <h2 id="contact-title" className="section__title">{contact.heading}</h2>
         <div className="contact__actions">
           {contact.phone && <a className="btn" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>Call {contact.phone}</a>}
-          {contact.email && <a className="btn btn--outline" href={`mailto:${contact.email}`}>{contact.email}</a>}
+          {contact.email && <a className={contact.phone ? 'btn btn--outline' : 'btn'} href={`mailto:${contact.email}`}>{contact.email}</a>}
           {contact.whatsapp && <a className="btn btn--outline" href={contact.whatsapp} rel="noopener noreferrer" target="_blank">Message us on WhatsApp</a>}
           {contact.social.map((s) => (
             <a key={s.url} className="btn btn--outline" href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a>

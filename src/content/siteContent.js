@@ -120,9 +120,9 @@ export const contact = {
   legalName: null,
   gstin: null,
   address: ['Lalgola, Murshidabad', 'West Bengal'],
-  phone: '+91 70034 51850',
+  phone: null,
   whatsapp: null,
-  email: 'mekail@mahika.world',
+  email: 'info@mahika.world',
   hours: null,
   social: [],
 }

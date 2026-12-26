@@ -4,7 +4,8 @@
 | File | Used in |
 |---|---|
 | public/assets/brand/header-green.svg | Site header |
-| public/assets/brand/full-cream.svg | Footer |
+| public/assets/brand/full-gold.svg | Footer: the kit's full logo (same paths) with a gold-foil, embossed paint, at the owner's request |
+| public/assets/brand/full-cream.svg | Not used now; source of full-gold.svg |
 | public/assets/brand/icon-cream.svg | Home hero |
 | public/assets/brand/full-green.svg | /meesho, /flipkart, /amazon and 404 pages |
 | public/assets/brand/header-cream.svg, icon-green.svg | Not used yet |

@@ -8,7 +8,7 @@ Nothing below has been invented; it does not appear on the site until supplied. 
 - [ ] Founder photo
 
 ## Business and contact
-- [ ] Confirm the founder name, role and address now shown (taken from the design concept)
+- [ ] Confirm the founder name, role and address now shown (taken from the design concept). No phone number is shown, at the owner's request; e-mail is info@mahika.world
 - [ ] Legal business name, GSTIN, business hours, WhatsApp link, social links
 - [ ] Privacy Policy and Terms (URL or approved text)
 
