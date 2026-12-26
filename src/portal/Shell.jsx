@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
-import { assets } from '../content/assetManifest'
 import { site } from '../content/siteContent'
-import Image from '../components/Image'
+import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { navItems } from '../components/sectionList'
 
@@ -21,24 +20,23 @@ export function usePrivatePage(title) {
   }, [title])
 }
 
-/** The MAHIKA frame of both order pages: the site header with the logo, a title, the page, and the site footer line. */
-export default function Shell({ title, intro, children }) {
+/** The MAHIKA frame of both order pages: site header and menu, a green band with the title (and `aside`, the search form), the page, the footer. */
+export default function Shell({ title, intro, aside, children }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header className="site-header portal-header">
-        <div className="site-header__inner">
-          <a href="/" className="site-header__logo" aria-label="MAHIKA – home">
-            <Image asset={assets.logoHeader} eager alt="MAHIKA" />
-          </a>
-        </div>
-      </header>
+      <Header items={navItems} base="/" />
       <main id="main" className="portal">
-        <div className="container portal__inner">
-          <h1 className="portal__title">{title}</h1>
-          {intro && <p className="portal__intro">{intro}</p>}
-          {children}
+        <div className="portal-band">
+          <div className="container portal-band__inner">
+            <div className="portal-band__text">
+              <h1 className="portal__title">{title}</h1>
+              {intro && <p className="portal__intro">{intro}</p>}
+            </div>
+            {aside && <div className="portal-band__aside">{aside}</div>}
+          </div>
         </div>
+        <div className="container portal__inner">{children}</div>
       </main>
       <Footer items={navItems} base="/" />
     </>

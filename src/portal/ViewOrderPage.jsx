@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { orderApi, portalConfigured } from './api'
 import FeedbackForm from './FeedbackForm'
 import OrderCard from './OrderCard'
@@ -20,6 +20,12 @@ export default function ViewOrderPage() {
   const [feedbackOpen, setFeedbackOpen] = useState(false)
   // "Contact us": for a visitor who cannot open the order, so no proof is needed
   const [contactOpen, setContactOpen] = useState(false)
+
+  // the form sits in the band above, so bring the answer into view
+  const resultRef = useRef(null)
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ block: 'start' })
+  }, [result])
 
   async function submit(e) {
     e.preventDefault()
@@ -43,11 +49,10 @@ export default function ViewOrderPage() {
   }
 
   return (
-    <Shell title="View your order" intro="See when your order was packed and shipped, and watch the packing and return proof videos.">
-      {!portalConfigured ? (
-        <Notice tone="bad" title="This service is not available right now." role="alert">Please try again later.</Notice>
-      ) : (
-        <div className="portal-grid">
+    <Shell
+      title="View your order"
+      intro="See when your order was packed and shipped, and watch the packing and return proof videos."
+      aside={portalConfigured && (
           <form onSubmit={submit} className="portal-card portal-form" noValidate>
             <div className="field">
               <label htmlFor="vo-awb">Tracking number (AWB)</label>
@@ -62,8 +67,12 @@ export default function ViewOrderPage() {
             <button type="submit" className="portal-btn" disabled={busy}>{busy ? 'Checking…' : 'Check order'}</button>
             <p className="small portal-form__note">Both numbers are needed so only the person holding the label can see the order.</p>
           </form>
-
-          <div className="portal-result" aria-live="polite">
+      )}
+    >
+      {!portalConfigured ? (
+        <Notice tone="bad" title="This service is not available right now." role="alert">Please try again later.</Notice>
+      ) : (
+          <div className="portal-result" ref={resultRef} aria-live="polite">
             {busy ? (
               <Busy />
             ) : result ? (
@@ -92,7 +101,6 @@ export default function ViewOrderPage() {
               </div>
             )}
           </div>
-        </div>
       )}
     </Shell>
   )

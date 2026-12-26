@@ -119,7 +119,7 @@ export const contact = {
   heading: 'Get in Touch with MAHIKA',
   legalName: null,
   gstin: null,
-  address: ['Lalgola, Murshidabad', 'West Bengal'],
+  address: ['West Bengal, India'],
   phone: null,
   whatsapp: null,
   email: 'info@mahika.world',
