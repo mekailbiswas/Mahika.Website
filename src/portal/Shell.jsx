@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { assets } from '../content/assetManifest'
 import { site } from '../content/siteContent'
 import Image from '../components/Image'
+import Footer from '../components/Footer'
+import { navItems } from '../components/sectionList'
 
 /** A page for people, never for search engines or link previews; the title says what it is. */
 export function usePrivatePage(title) {
@@ -27,7 +29,7 @@ export default function Shell({ title, intro, children }) {
       <header className="site-header portal-header">
         <div className="site-header__inner">
           <a href="/" className="site-header__logo" aria-label="MAHIKA – home">
-            <Image asset={assets.logoHorizontal} eager alt="MAHIKA" />
+            <Image asset={assets.logoHeader} eager alt="MAHIKA" />
           </a>
         </div>
       </header>
@@ -38,12 +40,7 @@ export default function Shell({ title, intro, children }) {
           {children}
         </div>
       </main>
-      <footer className="site-footer portal-footer">
-        <div className="container site-footer__inner">
-          <p><a href="/">{site.domain}</a></p>
-          <p className="small">© {site.copyrightYear} {site.brand}. {site.tagline}</p>
-        </div>
-      </footer>
+      <Footer items={navItems} base="/" />
     </>
   )
 }
