@@ -6,7 +6,7 @@
 | public/assets/brand/header-green.svg | Site header |
 | public/assets/brand/full-gold.svg | Footer: the kit's full logo (same paths) in one flat gold, the colour of the central pillar (#C4A36A), at the owner's request |
 | public/assets/brand/full-cream.svg | Not used now; source of full-gold.svg |
-| public/assets/brand/icon-cream.svg | Home hero |
+| public/assets/brand/icon-gold.svg | Home hero: the kit's icon (same paths) all in the central pillar gold, at the owner's request |
 | public/assets/brand/full-green.svg | /meesho, /flipkart, /amazon and 404 pages |
 | public/assets/brand/header-cream.svg, icon-green.svg | Not used yet |
 | public/favicon.*, favicon-*.png, apple-touch-icon.png, android-*.png, site.webmanifest | Favicons and app icons |
