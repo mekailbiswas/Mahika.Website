@@ -5,11 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "assets": "node scripts/optimise-assets.mjs",
     "build": "vite build && node scripts/check-placeholders.mjs",
     "preview": "vite preview",
-    "test": "node --test scripts/redirects.test.mjs",
-    "favicon": "node scripts/make-favicon.mjs"
+    "test": "node --test scripts/redirects.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

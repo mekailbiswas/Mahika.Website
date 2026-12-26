@@ -9,7 +9,7 @@ export default function Header({ items, active }) {
     <header className="site-header">
       <div className="site-header__inner">
         <a href="#home" className="site-header__logo" aria-label="MAHIKA – home" onClick={close}>
-          <Image asset={assets.logoHorizontal} eager alt="MAHIKA" />
+          <Image asset={assets.logoHeader} eager alt="MAHIKA" />
         </a>
         {items.length > 1 && (
           <>

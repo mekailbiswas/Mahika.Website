@@ -1,9 +1,5 @@
 import { about, vision, offer, why, contact } from '../content/siteContent'
-import { assets } from '../content/assetManifest'
-import { useParallax } from '../hooks/useReveal'
 import Section from './Section'
-import Reveal from './Reveal'
-import Image from './Image'
 
 const has = (v) => (Array.isArray(v) ? v.length > 0 : Boolean(v))
 
@@ -17,79 +13,22 @@ export const sectionHasContent = {
     has(contact.social),
 }
 
-export function About() {
-  const floatRef = useParallax(22)
-  return (
-    <Section id="about" label="About MAHIKA" title={about.heading}>
-      <div className="about">
-        <div className="about__text">
-          {about.intro && <Reveal as="p" className="lead">{about.intro}</Reveal>}
-          {about.story.map((p, i) => (
-            <Reveal as="p" key={i} delay={i * 80}>{p}</Reveal>
-          ))}
-        </div>
-        <Reveal className="about__visual" delay={120}>
-          <div ref={floatRef} className="parallax">
-            {about.image ? (
-              <img src={about.image.src} alt={about.image.alt} width={about.image.w} height={about.image.h} loading="lazy" decoding="async" />
-            ) : (
-              <Image asset={assets.emblem} alt="" sizes="(min-width: 900px) 380px, 70vw" />
-            )}
-          </div>
-        </Reveal>
-      </div>
-    </Section>
-  )
-}
-
-export function Vision() {
-  return (
-    <Section id="vision" label="Our vision and motive" title={vision.heading}>
-      <div className="grid grid--2">
-        {vision.mission && (
-          <Reveal className="block">
-            <h3>Mission</h3>
-            <p>{vision.mission}</p>
-          </Reveal>
-        )}
-        {vision.vision && (
-          <Reveal className="block" delay={80}>
-            <h3>Vision</h3>
-            <p>{vision.vision}</p>
-          </Reveal>
-        )}
-      </div>
-      {vision.purpose && <Reveal as="p" className="lead">{vision.purpose}</Reveal>}
-      {vision.values.length > 0 && (
-        <ul className="grid grid--3 plain-list">
-          {vision.values.map((v, i) => (
-            <Reveal as="li" key={v.title} className="block" delay={i * 80}>
-              <h3>{v.title}</h3>
-              {v.text && <p>{v.text}</p>}
-            </Reveal>
-          ))}
-        </ul>
-      )}
-    </Section>
-  )
-}
-
 export function Offer() {
   return (
     <Section id="offer" label="What we offer" title={offer.heading}>
-      <ul className="grid grid--2 plain-list">
+      <ul className="cards plain-list">
         {offer.categories.map((c, i) => (
-          <Reveal as="li" key={c.title} className="block block--card" delay={(i % 2) * 100}>
-            <div className="block__media">
+          <li key={c.title} className="card">
+            <div className="card__media">
               {c.image ? (
                 <img src={c.image.src} alt={c.image.alt} width={c.image.w} height={c.image.h} loading="lazy" decoding="async" />
               ) : (
-                <span className="block__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span className="card__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               )}
             </div>
             <h3>{c.title}</h3>
             {c.text && <p>{c.text}</p>}
-          </Reveal>
+          </li>
         ))}
       </ul>
     </Section>
@@ -98,15 +37,72 @@ export function Offer() {
 
 export function Why() {
   return (
-    <Section id="why" label="Why choose MAHIKA" title={why.heading}>
-      <ul className="grid grid--2 plain-list">
-        {why.commitments.map((c, i) => (
-          <Reveal as="li" key={c.title} className="block" delay={i * 80}>
-            <h3>{c.title}</h3>
-            {c.text && <p>{c.text}</p>}
-          </Reveal>
+    <Section id="why" label="Why choose MAHIKA" title={why.heading} className="section--white" innerClassName="split">
+      <dl className="rows">
+        {why.commitments.map((c) => (
+          <div key={c.title} className="rows__row">
+            <dt>{c.title}</dt>
+            <dd>{c.text}</dd>
+          </div>
         ))}
-      </ul>
+      </dl>
+    </Section>
+  )
+}
+
+export function About() {
+  return (
+    <section id="about" className="section" aria-labelledby="about-title">
+      <div className="container about">
+        {about.image && (
+          <div className="about__visual">
+            <img src={about.image.src} alt={about.image.alt} width={about.image.w} height={about.image.h} loading="lazy" decoding="async" />
+          </div>
+        )}
+        <div className="about__text">
+          <h2 id="about-title" className="section__title">{about.heading}</h2>
+          {about.intro && <p className="lead">{about.intro}</p>}
+          {about.story.map((p, i) => <p key={i}>{p}</p>)}
+          {about.founder && (
+            <div className="founder">
+              <p className="founder__name">{about.founder.name}</p>
+              <p className="founder__role">{about.founder.role}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Vision() {
+  return (
+    <Section id="vision" label="Our vision and motive" title={vision.heading} className="section--white vision">
+      {vision.purpose && <p className="lead">{vision.purpose}</p>}
+      <div className="ruled ruled--2">
+        {vision.mission && (
+          <div>
+            <h3>Mission</h3>
+            <p>{vision.mission}</p>
+          </div>
+        )}
+        {vision.vision && (
+          <div>
+            <h3>Vision</h3>
+            <p>{vision.vision}</p>
+          </div>
+        )}
+      </div>
+      {vision.values.length > 0 && (
+        <ul className="ruled ruled--3 plain-list">
+          {vision.values.map((v) => (
+            <li key={v.title}>
+              <h3>{v.title}</h3>
+              {v.text && <p>{v.text}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
     </Section>
   )
 }
@@ -115,31 +111,31 @@ export function Contact() {
   const rows = [
     contact.legalName && ['Business name', contact.legalName],
     contact.gstin && ['GSTIN', contact.gstin],
-    contact.address && ['Address', contact.address],
     contact.hours && ['Hours', contact.hours],
-    contact.phone && ['Phone', <a key="p" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a>],
-    contact.whatsapp && ['WhatsApp', <a key="w" href={contact.whatsapp} rel="noopener noreferrer" target="_blank">Message us on WhatsApp</a>],
-    contact.email && ['Email', <a key="e" href={`mailto:${contact.email}`}>{contact.email}</a>],
   ].filter(Boolean)
   return (
-    <Section id="contact" label="Contact and business information" title={contact.heading}>
-      <Reveal as="dl" className="details">
-        {rows.map(([k, v]) => (
-          <div key={k} className="details__row">
-            <dt>{k}</dt>
-            <dd>{v}</dd>
-          </div>
-        ))}
-      </Reveal>
-      {contact.social.length > 0 && (
-        <ul className="social plain-list">
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <div className="container contact__inner">
+        <h2 id="contact-title" className="section__title">{contact.heading}</h2>
+        <div className="contact__actions">
+          {contact.phone && <a className="btn" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>Call {contact.phone}</a>}
+          {contact.email && <a className="btn btn--outline" href={`mailto:${contact.email}`}>{contact.email}</a>}
+          {contact.whatsapp && <a className="btn btn--outline" href={contact.whatsapp} rel="noopener noreferrer" target="_blank">Message us on WhatsApp</a>}
           {contact.social.map((s) => (
-            <li key={s.url}>
-              <a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a>
-            </li>
+            <a key={s.url} className="btn btn--outline" href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a>
           ))}
-        </ul>
-      )}
-    </Section>
+        </div>
+        {rows.length > 0 && (
+          <dl className="rows">
+            {rows.map(([k, v]) => (
+              <div key={k} className="rows__row">
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    </section>
   )
 }
