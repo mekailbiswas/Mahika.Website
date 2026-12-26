@@ -50,7 +50,7 @@ function Video({ v }) {
         <span className="small"> · {formatDateTime(v.recordedOn)}{videoLength(v.durationSec)}</span>
       </p>
       {!v.complete && <p className="small proof-video__warn">This recording was stopped early.</p>}
-      <video src={orderApi.videoUrl(v.token)} controls preload="metadata" playsInline />
+      <video src={orderApi.videoUrl(v.token)} controls controlsList="nodownload noremoteplayback" disablePictureInPicture onContextMenu={(e) => e.preventDefault()} preload="metadata" playsInline />
     </div>
   )
 }

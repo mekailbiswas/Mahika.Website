@@ -8,12 +8,12 @@ export const site = {
 }
 
 export const hero = {
-  headline: 'Thoughtful Choices for Everyday Living',
+  headline: ['Made with love.', 'Chosen with trust.'],
   intro:
-    'At MAHIKA, we believe the little things we choose for everyday life should feel useful, dependable and worth bringing home. We bring together thoughtfully selected products designed to make daily routines simpler, more comfortable and more enjoyable.',
+    'We bring together thoughtfully selected products designed to make daily routines simpler, more comfortable and more enjoyable.',
   cta: {
-    label: 'Discover MAHIKA',
-    href: '#about',
+    label: 'See our products',
+    href: '#offer',
   },
 }
 
@@ -26,6 +26,7 @@ export const about = {
     'We believe that even small everyday choices can make a difference. That is why we focus on bringing together practical products across relevant categories while keeping customer expectations, product usefulness and shopping convenience in mind.',
     'Our journey is about building a brand that people can discover, choose and return to with confidence. Every step is guided by our belief: Made with Love. Chosen with Trust.',
   ],
+  founder: { name: 'Mekail Biswas', role: 'Co-Founder & CEO' },
   image: {
     src: '/assets/photo-about-curated-everyday.png',
     w: 1024,
@@ -118,10 +119,10 @@ export const contact = {
   heading: 'Get in Touch with MAHIKA',
   legalName: null,
   gstin: null,
-  address: null,
+  address: ['West Bengal, India'],
   phone: null,
   whatsapp: null,
-  email: null,
+  email: 'info@mahika.world',
   hours: null,
   social: [],
 }

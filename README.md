@@ -7,8 +7,6 @@ Single-page brand introduction site (React + Vite, static output). No server is 
 |---|---|
 | `npm install` | Install dependencies |
 | `npm run dev` | Dev server (also serves `/meesho`, `/flipkart`, `/amazon`) |
-| `npm run assets` | Re-create web images in `public/assets` from `raw/` |
-| `npm run favicon` | Rebuild the M-only transparent favicon files |
 | `npm run build` | Build to `dist/`, then fail if any `[TO BE …]` placeholder text is in the output |
 | `npm test` | Unit tests for the redirect URL validator |
 
@@ -36,9 +34,9 @@ All copy and business details are in `src/content/siteContent.js`. A field set t
 3. Test `/`, `/meesho`, `/flipkart`, `/amazon`, and scan any QR code that points at them. These routes are **not confirmed live** until this is done on the real host.
 
 ## Notes
-- Colours in `src/styles/tokens.css` are provisional, sampled from the logos, until the owner approves them.
+- Brand colours and fonts are theme variables in `src/styles/tokens.css` (the redirect and 404 pages repeat them in `scripts/redirects.mjs`). Logos and favicons come from the MAHIKA brand kit; see `ASSET_MANIFEST.md`.
 - No analytics or tracking is included.
-- The Google Fonts stylesheet (Cormorant Garamond, Jost) is loaded from `fonts.googleapis.com`; fonts are not yet owner-approved.
+- Fonts: Lora (headings) and Source Sans 3, loaded from `fonts.googleapis.com`.
 
 ## Customer order pages: `/view-order` and `/share/<code>`
 Two pages for COMMERZA customers, so links given out show **this website's address**, never the app's.
