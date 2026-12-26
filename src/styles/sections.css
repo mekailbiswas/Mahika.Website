@@ -43,14 +43,14 @@
 .hero, .section { scroll-margin-top: var(--header-h); }
 
 /* Hero: the logo icon stands on the bottom edge of the green block */
-.hero { background: var(--g-green); color: var(--c-cream); --c-focus: var(--c-gold); }
+.hero { overflow: hidden; background: var(--g-green); color: var(--c-cream); --c-focus: var(--c-gold); }
 .hero__inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 56px 48px; padding-top: clamp(56px, 7vw, 104px); }
 .hero__text { flex: 1.35 1 340px; min-width: 0; align-self: center; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding-bottom: clamp(0px, 6vw, 96px); }
 .hero__headline { margin: 0; font-size: clamp(36px, 5.1vw, 74px); line-height: 1.06; letter-spacing: -0.015em; }
 .hero__headline span { display: block; }
 .hero__intro { margin: 0; max-width: 520px; font-size: clamp(18px, 1.5vw, 21px); }
 .hero__icon { flex: 1 1 300px; min-width: 0; display: flex; justify-content: center; }
-.hero__icon img { width: 100%; max-width: 560px; }
+.hero__icon img { width: 100%; max-width: 560px; filter: drop-shadow(6px 8px 10px rgba(0, 0, 0, 0.35)); }
 
 /* Sections */
 .section { padding-block: var(--space-section); }
@@ -110,7 +110,7 @@
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-cream); text-decoration: none; }
 .site-footer a:hover { color: var(--c-cream); text-decoration: underline; }
 .site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 48px 72px; }
-.site-footer__logo { width: 260px; height: auto; align-self: flex-start; }
+.site-footer__logo { width: 260px; height: auto; align-self: flex-start; filter: drop-shadow(2px 3px 4px rgba(0, 0, 0, 0.45)); }
 .site-footer__cols { display: flex; flex-wrap: wrap; gap: 32px 88px; }
 .site-footer__cols li { display: block; }
 .site-footer address { font-style: normal; padding-top: 8px; }
